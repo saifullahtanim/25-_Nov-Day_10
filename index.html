@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hourglass Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="table-plane"></div>
+
+    <header class="header">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Hourglass</span>
+        </div>
+        <div class="clock-row" aria-live="polite">
+          <div id="clock" class="clock">01:00:00</div>
+          <div id="status" class="status">Ready</div>
+        </div>
+      </div>
+
+      <nav class="controls" aria-label="Timer controls">
+        <div class="group" id="presets">
+          <button type="button" data-sec="60">1m</button>
+          <button type="button" data-sec="300">5m</button>
+          <button type="button" data-sec="3600" class="active">1h</button>
+          <button type="button" data-sec="36000">10h</button>
+        </div>
+
+        <div class="group" id="custom-time">
+          <div class="custom-inputs">
+            <label class="field"><span>H</span><input id="in-h" type="number" min="0" max="99" value="1" aria-label="Hours" /></label>
+            <label class="field"><span>M</span><input id="in-m" type="number" min="0" max="59" value="0" aria-label="Minutes" /></label>
+            <label class="field"><span>S</span><input id="in-s" type="number" min="0" max="59" value="0" aria-label="Seconds" /></label>
+          </div>
+          <button type="button" id="btn-set">Set</button>
+        </div>
+
+        <div class="group" id="actions">
+          <button type="button" id="btn-start" class="primary">Start</button>
+          <button type="button" id="btn-reset">Reset</button>
+        </div>
+
+        <div class="group" id="themes">
+          <button type="button" data-theme="amber" class="active" title="Amber sand">Amber</button>
+          <button type="button" data-theme="jade" title="Jade sand">Jade</button>
+          <button type="button" data-theme="cobalt" title="Slate blue sand">Slate</button>
+        </div>
+
+        <div class="group" id="extras">
+          <button type="button" id="btn-speed" title="Time multiplier">1x</button>
+          <button type="button" id="btn-mute" class="icon-btn" title="Toggle sand sound" aria-label="Toggle sand sound">
+            <svg id="icon-sound-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <canvas id="hourglass"></canvas>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
